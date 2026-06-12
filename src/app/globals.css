@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+/* ============================================================
+   FONTS — Satoshi (display/headings) + Overpass (body)
+   Self-hosted woff2 in /public/fonts
+   ============================================================ */
+@font-face{font-family:'Satoshi';font-style:normal;font-weight:300;font-display:swap;src:url('/fonts/satoshi-300.woff2') format('woff2');}
+@font-face{font-family:'Satoshi';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/satoshi-400.woff2') format('woff2');}
+@font-face{font-family:'Satoshi';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/satoshi-500.woff2') format('woff2');}
+@font-face{font-family:'Satoshi';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/satoshi-700.woff2') format('woff2');}
+@font-face{font-family:'Satoshi';font-style:normal;font-weight:900;font-display:swap;src:url('/fonts/satoshi-900.woff2') format('woff2');}
+@font-face{font-family:'Overpass';font-style:normal;font-weight:300;font-display:swap;src:url('/fonts/overpass-300.woff2') format('woff2');}
+@font-face{font-family:'Overpass';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/overpass-400.woff2') format('woff2');}
+@font-face{font-family:'Overpass';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/overpass-500.woff2') format('woff2');}
+@font-face{font-family:'Overpass';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/overpass-600.woff2') format('woff2');}
+@font-face{font-family:'Overpass';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/overpass-700.woff2') format('woff2');}
+@font-face{font-family:'Overpass';font-style:normal;font-weight:800;font-display:swap;src:url('/fonts/overpass-800.woff2') format('woff2');}
+
+/* ============================================================
+   BRAND TOKENS — extracted verbatim from swagmagic.com
+   ============================================================ */
+:root {
+  --background: #ffffff;
+  --foreground: #2c2d2e;
+
+  /* Core */
+  --primary: #2c2d2e;
+  --primary-hover: #181818;
+  --secondary: #4f5052;
+  --dark-1: #000000;
+  --dark-2: #181818;
+
+  /* Neutrals */
+  --light-1: #ffffff;
+  --light-2: #f8f8f8;
+  --light-3: #eff0f2;
+  --light-4: #cdced0;
+  --light-5: #919295;
+  --light-6: #9fa0a2;
+  --menu-text: #777777;
+
+  /* Accents (offering colors) */
+  --accent-blue: #0b7afc;
+  --accent-blue-light: #ebf4ff;
+  --accent-blue-text: #083467;
+  --button-blue: #2c43dd;
+  --accent-purple: #8d12e7;
+  --accent-purple-light: #f6ecfd;
+  --accent-purple-text: #4c0e7a;
+  --accent-green: #00c036;
+  --accent-green-light: #eff9eb;
+  --accent-green-text: #226104;
+  --accent-pink: #ff5b77;
+  --accent-pink-light: #feebf0;
+  --accent-pink-text: #7d102e;
+  --accent-yellow: #ffb800;
+  --accent-yellow-light: #fefaee;
+  --accent-yellow-text: #56440c;
+
+  --success: #00c036;
+  --border: #cdced0;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  --container: 1280px;
+  --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+/* ============================================================
+   TAILWIND v4 THEME MAPPING
+   ============================================================ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-dark: var(--dark-2);
+  --color-light-1: var(--light-1);
+  --color-light-2: var(--light-2);
+  --color-light-3: var(--light-3);
+  --color-light-4: var(--light-4);
+  --color-light-5: var(--light-5);
+  --color-menu: var(--menu-text);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-blue-light: var(--accent-blue-light);
+  --color-accent-blue-text: var(--accent-blue-text);
+  --color-button-blue: var(--button-blue);
+  --color-accent-purple: var(--accent-purple);
+  --color-accent-purple-light: var(--accent-purple-light);
+  --color-accent-purple-text: var(--accent-purple-text);
+  --color-accent-green: var(--accent-green);
+  --color-accent-green-light: var(--accent-green-light);
+  --color-accent-green-text: var(--accent-green-text);
+  --color-accent-pink: var(--accent-pink);
+  --color-accent-pink-light: var(--accent-pink-light);
+  --color-accent-yellow: var(--accent-yellow);
+  --color-accent-yellow-light: var(--accent-yellow-light);
+  --color-border: var(--border);
+
+  --font-display: 'Satoshi', sans-serif;
+  --font-sans: 'Overpass', sans-serif;
+
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+* { border-color: var(--border); }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Overpass', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5 { font-family: 'Satoshi', sans-serif; }
+
+.font-display { font-family: 'Satoshi', sans-serif; }
+.font-body { font-family: 'Overpass', sans-serif; }
+
+.container-x {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+@media (min-width: 768px){ .container-x { padding-inline: 40px; } }
+
+/* Eyebrow label style used across sections */
+.eyebrow {
+  font-family: 'Overpass', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+/* Hide scrollbars on carousels */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+  will-change: opacity, transform;
+}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+.animate-marquee { animation: marquee linear infinite; }
+.marquee-track:hover .animate-marquee { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
